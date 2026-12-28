@@ -180,7 +180,7 @@ class InputProfile(BaseModel):
             np.ndarray[np.timedelta64]: The time step between the data points in minutes.
 
         """
-        return np.diff(self.datetime_index, prepend=self.datetime_index[0]).astype("timedelta64[m]").astype(float)
+        return np.diff(self.datetime_index, prepend=self.datetime_index[0]).astype("timedelta64[s]").astype(float) / 60
 
     @property
     def ambient_temperature_is_constant(self) -> bool:
